@@ -599,6 +599,7 @@ def hammer_func(args):
         no_dump=args.no_dump,
         skip_setup=args.skip_setup,
         dump_rogue=args.dump_rogue,
+        server_timeout=args.streamer_timeout,
     )
 
     cprint(f"Entering pysmurf slot {slots[0]}", style=TermColors.HEADER)
@@ -827,6 +828,8 @@ def main():
                                help="Skip pysmurf setup functions. If `--soft` is set, defaults to True.")
     hammer_parser.add_argument('--dump-rogue', action='store_true',
                                help="If true, will attempt to connect to pysmurf smurf and dump the rogue tree")
+    hammer_parser.add_argument('--streamer-timeout', type=float, default=180.0,
+                               help='Timeout for streamer to come up. Increase if re-programming firmware.')
 
     setup_parser = subparsers.add_parser("setup")
     setup_parser.set_defaults(func=setup_func)
